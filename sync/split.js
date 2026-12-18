@@ -21,7 +21,7 @@ const urut = (p) => { const m = String(p).trim().match(/^(\S+)\s+(\d{4})$/); ret
 // riwayat: { "<periode>": [rows] }. The sheet only computes the month chosen in
 // 'Capaian KPI Bulanan'!B2, so each sync replaces that month's snapshot and keeps the others.
 // pengganti: [{ nama, sebelumnya, mulai }] - `nama` took over the sheets of `sebelumnya` from period
-// `mulai`; earlier periods stay under the old name and never reach the new person's dashboard.
+// `mulai`; earlier periods never reach the new person's own dashboard.
 function split(raw, riwayat, diperbarui, pengganti = []) {
   const pemilik = (nama, bulan) => { const g = pengganti.find((x) => x.nama === nama); return g && urut(bulan) < urut(g.mulai) ? g.sebelumnya : nama; };
   const periode = ((raw.periode.values || [])[0] || [])[1] || '';
@@ -57,7 +57,9 @@ function split(raw, riwayat, diperbarui, pengganti = []) {
       mingguan: { columns: ['tanggal', 'bulan', ...cols.map((c) => c.name)], rows: rows.filter((row) => pemilik(nama, row.bulan) === nama) },
     };
   }
-  return { periode, perOrang, semua: { kpi: capaian, mingguan: semuaMingguan }, riwayat: baru };
+  // The manager sees one continuous history per seat, under the current name.
+  const kini = (r) => { const g = pengganti.find((x) => x.sebelumnya === r.nama); return g ? { ...r, nama: g.nama } : r; };
+  return { periode, perOrang, semua: { kpi: capaian.map(kini), mingguan: semuaMingguan.map(kini) }, riwayat: baru };
 }
 
 module.exports = { split, num };
