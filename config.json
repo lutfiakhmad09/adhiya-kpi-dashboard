@@ -2,9 +2,10 @@
   "spreadsheetId": "1u1CqQyNHF1zqhx3f1y4WSPyG8XsrqEJd_91girY6Pmw",
   "atasan": { "slug": "atasan", "judul": "Dashboard KPI Tim Marketing" },
   "nonaktif": ["Nindy"],
+  "pengganti": [{ "nama": "Hagie", "sebelumnya": "Arie", "mulai": "Desember 2026" }],
   "people": [
     { "nama": "Nabila", "slug": "nabila" },
-    { "nama": "Arie", "slug": "arie" },
+    { "nama": "Hagie", "slug": "hagie" },
     { "nama": "Ilham", "slug": "ilham" },
     { "nama": "Bang Ikal", "slug": "bang-ikal" },
     { "nama": "Difa", "slug": "difa" },

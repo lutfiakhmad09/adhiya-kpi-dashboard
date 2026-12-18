@@ -43,7 +43,7 @@ async function main() {
   const riwayat = fs.existsSync(riwayatFile) ? buka(readJson(riwayatFile), rahasia.master)
     : arg('--riwayat-awal') ? readJson(arg('--riwayat-awal')) : {};
 
-  const hasil = split(raw, riwayat, new Date().toISOString());
+  const hasil = split(raw, riwayat, new Date().toISOString(), cfg.pengganti);
 
   fs.mkdirSync(DATA, { recursive: true });
   const tulis = (slug, obj) => fs.writeFileSync(path.join(DATA, slug + '.json'), JSON.stringify(kunci(obj, rahasia.passwords[slug])));

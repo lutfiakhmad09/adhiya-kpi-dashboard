@@ -376,7 +376,7 @@ dash.calc('skor', {
       return;
     }
     box.classList.remove('dash-skeleton');
-    const people = sk.data.filter((r) => r.nama !== 'Semua' && aktif(r.nama)).sort((a, b) => (b.skor ?? -1) - (a.skor ?? -1));
+    const people = sk.data.filter((r) => r.nama !== 'Semua' && aktif(r.nama) && r.kpi_total).sort((a, b) => (b.skor ?? -1) - (a.skor ?? -1));
     const hold = sk.data.filter((r) => r.nama !== 'Semua' && !aktif(r.nama));
     const holdRows = hold.map((p) => {
       const btn = el('button', 'tk-person tk-hold');
